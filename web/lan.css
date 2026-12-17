@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-family: "Trebuchet MS", sans-serif;
+  background: #b3202a;
+  color: #ffd86b;
+}
+
+h1 {
+  margin: 0;
+}
+
+button {
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: bold;
+  border: 0;
+  border-radius: 24px;
+  background: #ffd86b;
+  color: #3a0a0d;
+  cursor: pointer;
+}
+
+#container {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: min(640px, 85vw);
+  aspect-ratio: 1;
+  background: #d9dcd6;
+  border: 16px solid #ffd86b;
+  border-radius: 12px;
+}
+
+.square {
+  flex: 0 0 auto;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FizzBuzz</title>
+  <link rel="stylesheet" href="bor.css">
+</head>
+<body>
+  <h1>FizzBuzz</h1>
+  <button id="start" type="button">Masukkan angka</button>
+  <div id="result"></div>
+
+  <script>
+    const button = document.querySelector("#start");
+    const result = document.querySelector("#result");
+
+    function fizzBuzz(i) {
+      if (i % 15 === 0) return "FizzBuzz"; // habis dibagi 3 dan 5
+      if (i % 3 === 0) return "Fizz";
+      if (i % 5 === 0) return "Buzz";
+      return i;
+    }
+
+    button.addEventListener("click", () => {
+      const input = prompt("Sampai angka berapa? (1–1000)");
+      if (input === null) return;
+
+      const answer = Number(input);
+      if (!Number.isInteger(answer) || answer < 1 || answer > 1000) {
+        alert("Masukkan bilangan bulat dari 1 sampai 1000.");
+        return;
+      }
+
+      result.replaceChildren(); // hapus hasil lama
+
+      for (let i = 1; i <= answer; i++) {
+        const box = document.createElement("div");
+        box.textContent = fizzBuzz(i);
+        result.appendChild(box);
+      }
+    });
+  </script>
+</body>
+</html>

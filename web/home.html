@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>latihan js</title>
+    <link rel="icon" href="kai.png">
+</head>
+
+<body>
+    <script>
+        function getComputerChoice() {
+            const choices = ["rock", "paper", "scissors"];
+            return choices[Math.floor(Math.random() * choices.length)];
+        }
+
+        function getHumanChoice() {
+            let pilihan = prompt("Enter your choice (rock, paper, or scissors):");
+
+            while (pilihan !== null) {
+                pilihan = pilihan.toLowerCase();
+
+                if (pilihan === "rock" || pilihan === "paper" || pilihan === "scissors") {
+                    return pilihan;
+                }
+
+                pilihan = prompt("Invalid choice. Please enter rock, paper, or scissors:");
+            }
+
+            return null;
+        }
+
+        function playRound(humanChoice, computerChoice) {
+            if (humanChoice === computerChoice) {
+                console.log("Seri! Kalian sama-sama memilih " + humanChoice);
+            } else if (
+                (humanChoice === "rock" && computerChoice === "scissors") ||
+                (humanChoice === "paper" && computerChoice === "rock") ||
+                (humanChoice === "scissors" && computerChoice === "paper")
+            ) {
+                console.log("Kamu menang! " + humanChoice + " mengalahkan " + computerChoice);
+                return 1;
+            } else {
+                console.log("Kamu kalah! " + computerChoice + " mengalahkan " + humanChoice);
+                return -1;
+            }
+
+            return 0;
+        }
+
+        function playGame() {
+            let humanScore = 0;
+            let computerScore = 0;
+
+            for (let round = 1; round <= 5; round++) {
+                const humanChoice = getHumanChoice();
+
+                if (humanChoice === null) {
+                    console.log("Permainan dibatalkan.");
+                    return;
+                }
+
+                const computerChoice = getComputerChoice();
+                const result = playRound(humanChoice, computerChoice);
+
+                if (result === 1) {
+                    humanScore++;
+                } else if (result === -1) {
+                    computerScore++;
+                }
+
+                console.log("Skor: Kamu " + humanScore + " - " + computerScore + " Komputer");
+            }
+
+            if (humanScore > computerScore) {
+                console.log("Kamu memenangkan permainan!");
+            } else if (humanScore < computerScore) {
+                console.log("Komputer memenangkan permainan!");
+            } else {
+                console.log("Permainan berakhir seri!");
+            }
+        }
+
+        playGame();
+    </script>
+</body>
+
+</html>

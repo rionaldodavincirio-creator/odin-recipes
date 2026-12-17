@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etch-a-Sketch</title>
+  <link rel="stylesheet" href="lan.css">
+</head>
+<body>
+  <h1>Etch-a-Sketch</h1>
+  <button id="resize" type="button">Ubah ukuran grid</button>
+  <div id="container"></div>
+
+  <script>
+    const container = document.querySelector("#container");
+    const resizeButton = document.querySelector("#resize");
+
+    // Angka acak 0–255 untuk setiap kanal RGB
+    function randomColor() {
+      const channel = () => Math.floor(Math.random() * 256);
+      return `rgb(${channel()}, ${channel()}, ${channel()})`;
+    }
+
+    // Setiap kali kursor masuk: warna baru, opasitas naik 10%
+    function paint(event) {
+      const square = event.target;
+      const level = Math.min(Number(square.dataset.level) + 1, 10);
+
+      square.dataset.level = level;
+      square.style.backgroundColor = randomColor();
+      square.style.opacity = level / 10;
+    }
+
+    function createGrid(size) {
+      container.replaceChildren(); // hapus grid lama
+
+      for (let i = 0; i < size * size; i++) {
+        const square = document.createElement("div");
+        square.classList.add("square");
+        square.style.width = `${100 / size}%`;
+        square.style.height = `${100 / size}%`;
+        square.style.opacity = 0;
+        square.dataset.level = 0;
+        square.addEventListener("pointerenter", paint);
+        container.appendChild(square);
+      }
+    }
+
+    resizeButton.addEventListener("click", () => {
+      const input = prompt("Jumlah kotak per sisi (1–100):");
+      if (input === null) return; // pengguna menekan Cancel
+
+      const size = Number(input);
+      if (!Number.isInteger(size) || size < 1 || size > 100) {
+        alert("Masukkan bilangan bulat dari 1 sampai 100.");
+        return;
+      }
+
+      createGrid(size);
+    });
+
+    createGrid(16);
+  </script>
+</body>
+</html>
